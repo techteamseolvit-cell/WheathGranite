@@ -999,28 +999,108 @@
   }
 
   .wgl-crm-slot {
-    min-height: 360px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
 
-  .wgl-form-fallback {
-    text-align: center;
-    padding: 2rem 1.2rem;
-    border: 1px dashed var(--wgl-wheat-border);
-    border-radius: var(--wgl-radius-md);
-    background: var(--wgl-wheat-tint);
-    color: var(--wgl-ink-secondary);
-    font-size: 0.94rem;
+  .wgl-lead-form {
+    display: grid;
+    gap: 0.78rem;
   }
 
-  .wgl-form-fallback p {
-    margin-bottom: 1.2rem;
+  .wgl-root .wgl-lead-form input[type="text"],
+  .wgl-root .wgl-lead-form input[type="tel"],
+  .wgl-root .wgl-lead-form input[type="email"],
+  .wgl-root .wgl-lead-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: var(--wgl-font-body);
+    font-size: 16px;
+    color: var(--wgl-ink);
+    background: #f3f4f6;
+    border: 1px solid #e2e5ea;
+    border-radius: 6px;
+    padding: 0.78rem 0.95rem;
+    transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
   }
 
-  .wgl-form-fallback .wgl-btn {
-    margin: 6px;
+  .wgl-root .wgl-lead-form input::placeholder,
+  .wgl-root .wgl-lead-form textarea::placeholder {
+    color: #7c8493;
+  }
+
+  .wgl-root .wgl-lead-form input:focus,
+  .wgl-root .wgl-lead-form textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--wgl-wheat);
+    box-shadow: 0 0 0 3px rgba(184, 134, 40, 0.16);
+  }
+
+  .wgl-root .wgl-lead-form textarea {
+    resize: vertical;
+    min-height: 105px;
+    line-height: 1.5;
+  }
+
+  .wgl-input-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .wgl-input-icon svg {
+    position: absolute;
+    left: 0.9rem;
+    width: 18px;
+    height: 18px;
+    fill: #4d5460;
+    pointer-events: none;
+  }
+
+  .wgl-root .wgl-input-icon input {
+    padding-left: 2.55rem !important;
+  }
+
+  .wgl-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--wgl-ink);
+    margin: 0.35rem 0 0.5rem;
+    cursor: pointer;
+  }
+
+  .wgl-checkbox input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--wgl-wheat);
+    cursor: pointer;
+  }
+
+  .wgl-submit-btn {
+    text-transform: none !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.01em !important;
+    background: linear-gradient(180deg, #b88628 0%, #9a6c18 100%) !important;
+    border-color: #9a6c18 !important;
+    min-height: 48px;
+  }
+
+  .wgl-form-status {
+    margin-top: 0.75rem;
+    padding: 0.95rem 1rem;
+    border-radius: 6px;
+    background: rgba(184, 134, 40, 0.1);
+    border: 1px solid var(--wgl-wheat-border);
+    color: var(--wgl-ink);
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
   /* --------------------------------------------------------------------------
@@ -2015,7 +2095,7 @@
         <!-- CRM FORM EMBED CARD -->
         <div class="wgl-form-card">
           <div class="wgl-form-header">
-            <h3>Request a Call &amp; Estimate</h3>
+            <h3>Tell Us About Your Project</h3>
             <p>Leave your details below or call directly at <a href="tel:+12525292862">(252) 529-2862</a>.</p>
           </div>
 
@@ -2023,18 +2103,25 @@
             <!-- ==============================================================
                  PEGAR AQUÍ EL FORMULARIO DEL CRM DEL NUEVO CLIENTE (GoHighLevel/Embed)
                  ============================================================== -->
-            <div class="wgl-form-fallback">
-              <p>
-                <strong>Loading contact form&hellip;</strong><br>
-                If the form does not appear, please contact us directly:
-              </p>
-              <a href="tel:+12525292862" class="wgl-btn wgl-btn--primary wgl-btn--sm">
-                Call (252) 529-2862
-              </a>
-              <a href="mailto:Wheatgranite2023@gmail.com" class="wgl-btn wgl-btn--outline wgl-btn--sm">
-                Wheatgranite2023@gmail.com
-              </a>
-            </div>
+            <form class="wgl-lead-form" id="wglLeadForm">
+              <input type="text" name="first_name" placeholder="Enter your first name" autocomplete="given-name" required aria-label="First name">
+              <input type="text" name="last_name" placeholder="Enter your last name" autocomplete="family-name" required aria-label="Last name">
+              <input type="tel" name="phone" placeholder="+1 (555) 000-0000*" autocomplete="tel" required aria-label="Phone number">
+              <div class="wgl-input-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+                <input type="email" name="email" placeholder="your@email.com*" autocomplete="email" required aria-label="Email address">
+              </div>
+              <input type="text" name="address" placeholder="Enter your Address" autocomplete="street-address" aria-label="Address">
+              <textarea name="project_details" rows="4" placeholder="Describe your project here" aria-label="Project description"></textarea>
+              <label class="wgl-checkbox">
+                <input type="checkbox" name="sms_opt_in" value="yes">
+                <span>Opt In to Receive SMS Notifications, Alerts &amp; Occasional Marketing Communications</span>
+              </label>
+              <button type="submit" class="wgl-btn wgl-btn--primary wgl-btn--block wgl-submit-btn">Submit</button>
+              <div class="wgl-form-status" id="wglFormStatus" hidden></div>
+            </form>
           </div>
         </div>
       </div>
@@ -2157,6 +2244,32 @@
     };
     syncStickyTop();
     window.addEventListener("resize", syncStickyTop);
+
+    // Handle lead form submission cleanly
+    var leadForm = document.getElementById("wglLeadForm");
+    var formStatus = document.getElementById("wglFormStatus");
+    if (leadForm && formStatus) {
+      leadForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var data = new FormData(leadForm);
+        var firstName = (data.get("first_name") || "").toString().trim();
+        var subject = encodeURIComponent("New Project Estimate Request — " + firstName + " " + (data.get("last_name") || ""));
+        var body = encodeURIComponent(
+          "Name: " + firstName + " " + (data.get("last_name") || "") + "\n" +
+          "Phone: " + (data.get("phone") || "") + "\n" +
+          "Email: " + (data.get("email") || "") + "\n" +
+          "Address: " + (data.get("address") || "") + "\n" +
+          "Project Details: " + (data.get("project_details") || "") + "\n" +
+          "SMS Opt-In: " + (data.get("sms_opt_in") ? "Yes" : "No")
+        );
+        formStatus.innerHTML =
+          "<strong>Thank you" + (firstName ? ", " + firstName : "") + "!</strong> Your inquiry is ready. " +
+          "<a href=\"mailto:Wheatgranite2023@gmail.com?subject=" + subject + "&body=" + body + "\" style=\"text-decoration:underline;font-weight:700;color:var(--wgl-wheat);\">Click here to send via email</a> " +
+          "or call <a href=\"tel:+12525292862\" style=\"font-weight:700;color:var(--wgl-wheat);\">(252) 529-2862</a>.";
+        formStatus.hidden = false;
+        leadForm.reset();
+      });
+    }
 
     // Clean up stray non-standard elements appended after footer by external scripts
     var hideStrayBlocks = function () {
