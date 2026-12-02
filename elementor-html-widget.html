@@ -391,7 +391,7 @@
   .wgl-hero {
     position: relative;
     background: var(--wgl-surface-alt);
-    padding: 4.5rem 0 3.75rem;
+    padding: 5.2rem 0 3.75rem;
     overflow: hidden;
     isolation: isolate;
     border-bottom: 1px solid var(--wgl-border);
@@ -478,7 +478,7 @@
 
   .wgl-point {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     font-size: 0.94rem;
     font-weight: 600;
@@ -490,6 +490,8 @@
     height: 18px;
     fill: var(--wgl-wheat);
     flex-shrink: 0;
+    margin-top: 3px;
+    display: block;
   }
 
   .wgl-hero__actions {
@@ -499,13 +501,13 @@
   }
 
   /* --------------------------------------------------------------------------
-   6. TRUST STATS BAR (Vibrant Golden Wheat Accent)
+   6. TRUST STATS BAR (Clean Flat Golden Wheat Accent)
    -------------------------------------------------------------------------- */
   .wgl-trust {
-    background: linear-gradient(135deg, #b88628 0%, #d49b2e 45%, #a67215 100%);
-    border-top: 1px solid rgba(255, 255, 255, 0.35);
-    border-bottom: 2px solid #7d540d;
-    box-shadow: 0 10px 28px -4px rgba(184, 134, 40, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: #b88628;
+    border-top: 0;
+    border-bottom: 0;
+    box-shadow: none;
     position: relative;
     z-index: 2;
   }
@@ -539,7 +541,7 @@
     font-weight: 800;
     color: #ffffff;
     line-height: 1;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    text-shadow: none;
     letter-spacing: -0.01em;
   }
 
@@ -549,7 +551,7 @@
     text-transform: uppercase;
     letter-spacing: 0.09em;
     color: rgba(255, 255, 255, 0.95);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    text-shadow: none;
   }
 
   /* --------------------------------------------------------------------------
@@ -702,8 +704,10 @@
     border-radius: 8px;
     background: var(--wgl-wheat-tint);
     border: 1px solid var(--wgl-wheat-border);
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     color: var(--wgl-wheat);
   }
 
@@ -711,6 +715,7 @@
     width: 20px;
     height: 20px;
     fill: currentColor;
+    display: block;
   }
 
   .wgl-card-service h3 {
@@ -742,7 +747,12 @@
   .wgl-card-service__link svg {
     width: 14px;
     height: 14px;
-    fill: currentColor;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
     transition: transform 180ms ease;
   }
 
@@ -938,14 +948,18 @@
   }
 
   .wgl-faq-icon {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: var(--wgl-wheat-tint);
     color: var(--wgl-wheat);
-    display: grid;
-    place-items: center;
-    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 0;
     flex-shrink: 0;
     transition: transform 200ms ease, background 200ms ease;
   }
@@ -970,6 +984,12 @@
     background: var(--wgl-surface-alt);
     border-top: 1px solid var(--wgl-border);
     padding: 4rem 0 5rem;
+  }
+
+  .wgl-cta__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
   }
 
   .wgl-form-card {
@@ -1111,6 +1131,17 @@
     color: rgba(255, 255, 255, 0.78);
     padding: 4rem 0 2rem;
     border-top: 2px solid var(--wgl-wheat);
+  }
+
+  .wgl-footer .wgl-brand {
+    gap: 14px;
+    align-items: center;
+  }
+
+  .wgl-footer .wgl-brand__mark {
+    width: 96px;
+    padding: 4px 5px 7px;
+    border-radius: 12px;
   }
 
   .wgl-footer .wgl-brand__name {
@@ -1336,7 +1367,7 @@
       min-height: min(84vh, 760px);
       display: flex;
       align-items: center;
-      padding: 4.5rem 0 5.5rem;
+      padding: 6.8rem 0 5.5rem;
     }
 
     .wgl-trust__grid {
@@ -1386,9 +1417,10 @@
     }
 
     .wgl-mosaic {
-      height: 100%;
-      min-height: 100%;
-      aspect-ratio: auto;
+      align-self: center;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
     }
 
     .wgl-services-grid {
